@@ -3,112 +3,124 @@ package nadiendev.ntp.datagen.providers;
 // import net.allthemods.allthemodium.core.registry.ATMItems;
 // import net.allthemods.allthemodium.core.registry.ATMTags;
 import nadiendev.ntp.NoNetheriteTemplate;
-import net.minecraft.advancements.AdvancementHolder;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
+import net.minecraft.advancements.Advancement;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderOwner;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.MultiRegistryBootstrap;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.neoforged.neoforge.common.conditions.ICondition;
+import net.minecraft.world.item.crafting.Recipe;
 // import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 
-import java.util.concurrent.CompletableFuture;
+import java.util.stream.Stream;
 
 public class ModRecipeProvider extends RecipeProvider {
 
-    public ModRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries);
+    private final HolderGetter<Item> items;
+
+    protected ModRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, withoutRegistration(advancementOutput));
+        this.items = recipeOutput.lookup(Registries.ITEM);
+    }
+
+    public static MultiRegistryBootstrap create() {
+        return RecipeProvider.asBootstrap(ModRecipeProvider::new);
     }
 
     @Override
-    protected void buildRecipes(RecipeOutput writer) {
+    protected void buildRecipes() {
 
-        // base → recetas normales sin advancements
-        // allthemodium no tiene build para 26.2: recetas atm/vib/uno desactivadas
-        RecipeOutput base = noAdvancement(output);
-        // RecipeOutput atm  = noAdvancement(output.withConditions(new ModLoadedCondition("allthemodium")));
-        // RecipeOutput vib  = noAdvancement(output.withConditions(new ModLoadedCondition("allthemodium")));
-        // RecipeOutput uno  = noAdvancement(output.withConditions(new ModLoadedCondition("allthemodium")));
+        // allthemodium no tiene build para 26.3: recetas atm/vib/uno desactivadas
+        // RecipeOutput atm  = output.withConditions(new ModLoadedCondition("allthemodium"));
+        // RecipeOutput vib  = output.withConditions(new ModLoadedCondition("allthemodium"));
+        // RecipeOutput uno  = output.withConditions(new ModLoadedCondition("allthemodium"));
 
         // ==========================================
-        // NETHERITE 
+        // NETHERITE
         // ==========================================
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 1)
             .pattern("aba").pattern("aca").pattern("aaa")
             .define('a', Items.OBSIDIAN).define('b', Items.DIAMOND).define('c', Items.EMERALD)
             .unlockedBy("has_obsidian", has(Items.OBSIDIAN))
-            .save(base, rl("netherite_upgrade_smithing_template"));
+            .save(output, rk("netherite_upgrade_smithing_template"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_HELMET, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, Items.NETHERITE_HELMET, 1)
             .pattern("asa").pattern("a a")
             .define('a', Items.NETHERITE_INGOT)
             .define('s', Items.DIAMOND_HELMET)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_helmet"));
+            .save(output, rk("netherite_helmet"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_CHESTPLATE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, Items.NETHERITE_CHESTPLATE, 1)
             .pattern("a a").pattern("asa").pattern("aaa")
             .define('a', Items.NETHERITE_INGOT)
             .define('s', Items.DIAMOND_CHESTPLATE)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_chestplate"));
+            .save(output, rk("netherite_chestplate"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_LEGGINGS, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, Items.NETHERITE_LEGGINGS, 1)
             .pattern("asa").pattern("a a").pattern("a a")
             .define('a', Items.NETHERITE_INGOT)
             .define('s', Items.DIAMOND_LEGGINGS)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_leggings"));
+            .save(output, rk("netherite_leggings"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_BOOTS, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, Items.NETHERITE_BOOTS, 1)
             .pattern("asa").pattern("a a")
             .define('a', Items.NETHERITE_INGOT)
             .define('s', Items.DIAMOND_BOOTS)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_boots"));
+            .save(output, rk("netherite_boots"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_PICKAXE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, Items.NETHERITE_PICKAXE, 1)
             .pattern("asa").pattern(" b ").pattern(" b ")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_PICKAXE)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_pickaxe"));
+            .save(output, rk("netherite_pickaxe"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_AXE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, Items.NETHERITE_AXE, 1)
             .pattern("as").pattern("ab").pattern(" b")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_AXE)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_axe"));
+            .save(output, rk("netherite_axe"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_AXE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, Items.NETHERITE_AXE, 1)
             .pattern(" as").pattern(" ba").pattern(" b ")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_AXE)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_axe_alt"));
+            .save(output, rk("netherite_axe_alt"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_SHOVEL, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, Items.NETHERITE_SHOVEL, 1)
             .pattern("a").pattern("s").pattern("b")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_SHOVEL)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_shovel"));
+            .save(output, rk("netherite_shovel"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_HOE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, Items.NETHERITE_HOE, 1)
             .pattern("as").pattern(" b").pattern(" b")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_HOE)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_hoe"));
+            .save(output, rk("netherite_hoe"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.NETHERITE_HOE, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, Items.NETHERITE_HOE, 1)
             .pattern(" as").pattern(" b ").pattern(" b ")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_HOE)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_hoe_alt"));
+            .save(output, rk("netherite_hoe_alt"));
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.NETHERITE_SWORD, 1)
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, Items.NETHERITE_SWORD, 1)
             .pattern("a").pattern("s").pattern("b")
             .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK).define('s', Items.DIAMOND_SWORD)
             .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
-            .save(base, rl("netherite_sword"));
+            .save(output, rk("netherite_sword"));
 
 //         // ==========================================
 //         // ALLTHEMODIUM 
@@ -289,30 +301,29 @@ public class ModRecipeProvider extends RecipeProvider {
     // HELPERS
     // =============================================
 
-    private static ResourceLocation rl(String path) {
-        return ResourceLocation.fromNamespaceAndPath(NoNetheriteTemplate.MODID, path);
+    /** Crea un ResourceKey<Recipe<?>> con el MODID del mod como namespace. */
+    private static ResourceKey<Recipe<?>> rk(String path) {
+        return ResourceKey.create(Registries.RECIPE,
+            Identifier.fromNamespaceAndPath(NoNetheriteTemplate.MODID, path));
     }
 
-
-    private static RecipeOutput noAdvancement(RecipeOutput output) {
-        return new RecipeOutput() {
+    private static BootstrapContext<Advancement> withoutRegistration(BootstrapContext<Advancement> context) {
+        return new BootstrapContext<>() {
             @Override
-            public void accept(ResourceLocation id, net.minecraft.world.item.crafting.Recipe<?> recipe,
-                             AdvancementHolder advancement) {
-                output.accept(id, recipe, null);
+            public Holder.Reference<Advancement> register(ResourceKey<Advancement> key, Advancement value) {
+                return Holder.Reference.createStandAlone(new HolderOwner<>() {}, key);
             }
 
             @Override
-            public net.minecraft.advancements.Advancement.Builder advancement() {
-                return output.advancement();
+            public <S> HolderGetter<S> lookup(ResourceKey<? extends Registry<? extends S>> key) {
+                return context.lookup(key);
             }
 
+            @Deprecated
             @Override
-            public void accept(ResourceLocation id, net.minecraft.world.item.crafting.Recipe<?> recipe,
-                             AdvancementHolder advancement, ICondition... conditions) {
-                output.accept(id, recipe, null, conditions);
+            public <S> Stream<Holder.Reference<S>> listContextElements(ResourceKey<? extends Registry<? extends S>> key) {
+                return context.listContextElements(key);
             }
-
         };
     }
 }

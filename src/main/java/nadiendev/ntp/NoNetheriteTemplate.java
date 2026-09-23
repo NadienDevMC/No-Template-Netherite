@@ -7,6 +7,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.network.handling.IPayloadHandler;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.fml.util.thread.SidedThreadGroups;
 import net.neoforged.fml.common.Mod;
@@ -28,60 +29,60 @@ import java.util.ArrayList;
 
 @Mod("ntp")
 public class NoNetheriteTemplate {
-    public static final Logger LOGGER = LogManager.getLogger(NoNetheriteTemplate.class);
-    public static final String MODID = "ntp";
+	public static final Logger LOGGER = LogManager.getLogger(NoNetheriteTemplate.class);
+	public static final String MODID = "ntp";
 
-    public NoNetheriteTemplate(IEventBus modEventBus) {
-        LOGGER.info("Initializing No Netherite Template");
+	public NoNetheriteTemplate(IEventBus modEventBus) {
+		LOGGER.info("Initializing No Netherite Template");
+		LOGGER.info("Recipes will be registered via Data Generation");
 
-        NeoForge.EVENT_BUS.register(this);
+		NeoForge.EVENT_BUS.register(this);
 
-        modEventBus.addListener(this::registerNetworking);
-        modEventBus.addListener(DataGenerators::gatherData);
+		modEventBus.addListener(this::registerNetworking);
+		modEventBus.addListener(DataGenerators::gatherData);
 
-        LOGGER.info("No Netherite Template initialized successfully");
-    }
+		LOGGER.info("No Netherite Template initialized successfully");
+	}
 
-    // ============================================
-    // NETWORKING
-    // ============================================
 
-    private static boolean networkingRegistered = false;
-    private static final Map<CustomPacketPayload.Type<?>, NetworkMessage<?>> MESSAGES = new HashMap<>();
+	// ============================================
+	// NETWORKING
+	// ============================================
 
-    private record NetworkMessage<T extends CustomPacketPayload>(
-        StreamCodec<? extends FriendlyByteBuf, T> reader,
-        IPayloadHandler<T> handler
-    ) {}
+	private static boolean networkingRegistered = false;
+	private static final Map<CustomPacketPayload.Type<?>, NetworkMessage<?>> MESSAGES = new HashMap<>();
 
-    public static <T extends CustomPacketPayload> void addNetworkMessage(
-        CustomPacketPayload.Type<T> id,
-        StreamCodec<? extends FriendlyByteBuf, T> reader,
-        IPayloadHandler<T> handler
-    ) {
-        if (networkingRegistered)
-            throw new IllegalStateException("Cannot register new network messages after networking has been registered");
-        MESSAGES.put(id, new NetworkMessage<>(reader, handler));
-    }
+	private record NetworkMessage<T extends CustomPacketPayload>(
+		StreamCodec<? extends FriendlyByteBuf, T> reader,
+		IPayloadHandler<T> handler
+	) {}
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private void registerNetworking(final RegisterPayloadHandlersEvent event) {
-        final PayloadRegistrar registrar = event.registrar(MODID);
-        MESSAGES.forEach((id, networkMessage) ->
-            registrar.playBidirectional(
-                id,
-                ((NetworkMessage) networkMessage).reader(),
-                ((NetworkMessage) networkMessage).handler()
-            )
-        );
-        networkingRegistered = true;
-    }
+	public static <T extends CustomPacketPayload> void addNetworkMessage(
+		CustomPacketPayload.Type<T> id,
+		StreamCodec<? extends FriendlyByteBuf, T> reader,
+		IPayloadHandler<T> handler
+	) {
+		if (networkingRegistered)
+			throw new IllegalStateException("Cannot register new network messages after networking has been registered");
+		MESSAGES.put(id, new NetworkMessage<>(reader, handler));
+	}
 
-    // ============================================
-    // SERVER TICK
-    // ============================================
+	@SuppressWarnings({"rawtypes", "unchecked"})
+	private void registerNetworking(final RegisterPayloadHandlersEvent event) {
+		final PayloadRegistrar registrar = event.registrar(MODID);
+		MESSAGES.forEach((id, networkMessage) ->
+			registrar.playBidirectional(
+				id,
+				((NetworkMessage) networkMessage).reader(),
+				((NetworkMessage) networkMessage).handler()
+			)
+		);
+		networkingRegistered = true;
+	}
 
-    private static final Collection<Tuple<Runnable, Integer>> workQueue = new ConcurrentLinkedQueue<>();
+	// ============================================
+	// SERVER TICK
+	// ============================================
 
 	private static final class ScheduledWork {
 		private final Runnable action;

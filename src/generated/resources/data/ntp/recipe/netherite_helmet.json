@@ -2,19 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "s": {
-      "item": "minecraft:diamond_helmet"
-    }
+    "a": "minecraft:netherite_ingot",
+    "s": "minecraft:diamond_helmet"
   },
   "pattern": [
     "asa",
     "a a"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:netherite_helmet"
   }
 }

@@ -2,19 +2,14 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "s": {
-      "item": "minecraft:diamond_boots"
-    }
+    "a": "minecraft:netherite_ingot",
+    "s": "minecraft:diamond_boots"
   },
   "pattern": [
     "asa",
     "a a"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:netherite_boots"
   }
 }

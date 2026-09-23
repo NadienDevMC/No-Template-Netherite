@@ -1,15 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
   "key": {
-    "a": {
-      "item": "minecraft:obsidian"
-    },
-    "b": {
-      "item": "minecraft:diamond"
-    },
-    "c": {
-      "item": "minecraft:emerald"
-    }
+    "a": "minecraft:obsidian",
+    "b": "minecraft:diamond",
+    "c": "minecraft:emerald"
   },
   "pattern": [
     "aba",
@@ -17,7 +11,6 @@
     "aaa"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:netherite_upgrade_smithing_template"
   }
 }

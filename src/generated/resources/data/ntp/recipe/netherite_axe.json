@@ -2,15 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "a": {
-      "item": "minecraft:netherite_ingot"
-    },
-    "b": {
-      "item": "minecraft:stick"
-    },
-    "s": {
-      "item": "minecraft:diamond_axe"
-    }
+    "a": "minecraft:netherite_ingot",
+    "b": "minecraft:stick",
+    "s": "minecraft:diamond_axe"
   },
   "pattern": [
     "as",
@@ -18,7 +12,6 @@
     " b"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:netherite_axe"
   }
 }
