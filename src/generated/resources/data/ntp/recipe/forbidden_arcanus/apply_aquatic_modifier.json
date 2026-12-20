@@ -1,0 +1,16 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "forbidden_arcanus"
+    }
+  ],
+  "type": "ntp:apply_modifier",
+  "addition": {
+    "item": "forbidden_arcanus:sea_prism"
+  },
+  "base": {
+    "tag": "minecraft:head_armor"
+  },
+  "modifier": "forbidden_arcanus:aquatic"
+}

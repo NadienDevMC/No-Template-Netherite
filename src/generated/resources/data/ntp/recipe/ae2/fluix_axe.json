@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "item": "ae2:fluix_block"
+    },
+    "b": {
+      "item": "minecraft:stick"
+    },
+    "s": {
+      "tag": "ae2:quartz_axe"
+    }
+  },
+  "pattern": [
+    "as",
+    "ab",
+    " b"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ae2:fluix_axe"
+  }
+}

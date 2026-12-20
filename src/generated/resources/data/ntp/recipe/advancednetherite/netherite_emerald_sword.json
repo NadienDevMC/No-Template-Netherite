@@ -1,0 +1,30 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "tag": "advancednetherite:upgrade_to_netherite_emerald"
+    },
+    "b": {
+      "item": "minecraft:stick"
+    },
+    "s": {
+      "tag": "advancednetherite:sword/upgrade_to_netherite_emerald"
+    }
+  },
+  "pattern": [
+    "a",
+    "s",
+    "b"
+  ],
+  "result": {
+    "count": 1,
+    "id": "advancednetherite:netherite_emerald_sword"
+  }
+}

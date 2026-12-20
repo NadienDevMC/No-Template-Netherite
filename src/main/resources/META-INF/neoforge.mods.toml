@@ -9,8 +9,8 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayURL=""
 logoFile="logo.png"
-credits="${authors}"
-authors="${authors}"
+credits="${mod_authors}"
+authors="${mod_authors}"
 description='''
 With this mod, you can restore and re-add missing or removed Minecraft crafting recipes.
 Con Este Mod Puedes tener recetas Faltentes O Eliminadas De Minecraft
@@ -33,35 +33,62 @@ Con Este Mod Puedes tener recetas Faltentes O Eliminadas De Minecraft
 [[dependencies.${mod_id}]]
     modId="jei"
     type="optional"
-    versionRange="${jei_version}"
-    ordering="NONE"
+    versionRange="[${jei_version},)"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="alltheores"
+    modId="allthemodium"
     type="optional"
-    versionRange="${ato_version}"
-    ordering="NONE"
+    versionRange="[${allthemodium_version},)"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="geckolib"
     type="optional"
-    versionRange="${geckolib_version}"
-    ordering="NONE"
+    versionRange="[${geckolib_version},)"
+    ordering="AFTER"
     side="BOTH"
 
-
 [[dependencies.${mod_id}]]
-    modId="allthemodium"
+    modId="alltheores"
     type="optional"
-    versionRange="${allthemodium_version}"
-    ordering="NONE"
+    versionRange="[${alltheores_version},)"
+    ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="mekanism"
     type="optional"
-    versionRange="${mekanism_version}"
-    ordering="NONE"
+    versionRange="[${mekanism_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ae2"
+    type="optional"
+    versionRange="[${ae2_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="forbidden_arcanus"
+    type="optional"
+    versionRange="[${forbidden_arcanus_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="advancednetherite"
+    type="optional"
+    versionRange="[${advancednetherite_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="exdeorum"
+    type="optional"
+    versionRange="[${exdeorum_version},)"
+    ordering="AFTER"
     side="BOTH"
