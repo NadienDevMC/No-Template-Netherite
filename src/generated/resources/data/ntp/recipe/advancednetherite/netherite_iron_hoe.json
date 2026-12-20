@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#advancednetherite:upgrade_to_netherite_iron",
+    "b": "minecraft:stick",
+    "s": "#advancednetherite:hoe/upgrade_to_netherite_iron"
+  },
+  "pattern": [
+    "as",
+    " b",
+    " b"
+  ],
+  "result": {
+    "id": "advancednetherite:netherite_iron_hoe"
+  }
+}

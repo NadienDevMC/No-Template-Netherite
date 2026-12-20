@@ -1,0 +1,12 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "forbidden_arcanus"
+    }
+  ],
+  "type": "ntp:apply_modifier",
+  "addition": "forbidden_arcanus:eternal_stella",
+  "base": "#forbidden_arcanus:modifier/soulbound_applicable",
+  "modifier": "forbidden_arcanus:eternal"
+}

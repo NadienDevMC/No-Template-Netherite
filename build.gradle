@@ -1,141 +1,180 @@
 plugins {
-    id 'java-library'
+    id 'eclipse'
+    id 'idea'
     id 'maven-publish'
-    id 'net.neoforged.gradle.userdev' version '7.1.20'
+    id 'net.neoforged.moddev' version '2.0.143'
 }
 
-tasks.named('wrapper', Wrapper).configure {
-    distributionType = Wrapper.DistributionType.BIN
-}
-
-version = minecraft_version + "-" + mod_version + "-" + tag_lanzador
+version = mcversion + "-" + mod_version + "-" + tag_lanzador
 group = mod_group_id
 
 base {
     archivesName = mod_name
 }
 
-// Java Version
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
 
+neoForge {
+    // Version de NeoForge a usar (antes iba como dependency "net.neoforged:neoforge:...").
+    version = neoversion
 
-runs {
-    configureEach {
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
-        systemProperty 'forge.logging.console.level', 'debug'
-        modSource project.sourceSets.main
+    accessTransformers {
+        file('src/main/resources/META-INF/accesstransformer.cfg')
     }
 
-    client {
-        // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
-        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+            def world = findProperty('vm_world') ?: 'world'
+            if (world && file("run/saves/${world}").isDirectory()) {
+                programArguments.addAll '--quickPlaySingleplayer', world.toString()
+            }
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+
+        clientData {
+            clientData()
+            programArguments.addAll '--mod', mod_id,
+                                    '--all',
+                                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
     }
 
-    server {
-        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-        argument '--nogui'
-    }
-
-    gameTestServer {
-        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
-    }
-
-    clientData {
-       arguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-configurations {
-    runtimeClasspath.extendsFrom localRuntime
-}
-
 repositories {
-    mavenLocal() // ATO
-    mavenCentral()
-    maven {
-        name = "Curios Maven"
-        url = "https://maven.theillusivec4.top/"
-    }
-    maven {
-        name = "Curse Maven"
-        url = "https://cursemaven.com"
+    mavenCentral() // AE2, GuideME
+
+    maven { // Allthemodium, AllTheOres, Forbidden Arcanus, Valhelsia Core, Advanced Netherite, Ex Deorum
+        name = 'Curse Maven'
+        url = 'https://cursemaven.com'
         content {
-            includeGroup "curse.maven"
+            includeGroup 'curse.maven'
         }
     }
-    maven {
-        url = "https://maven.blamejared.com"
-    }
-    maven {
-        name = "TerraformersMC"
-        url = "https://maven.terraformersmc.com/"
-    }
-    maven {
-        url = 'https://api.modrinth.com/maven'
+
+    maven { // JEI
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
         content {
-            includeGroup 'maven.modrinth'
+            includeGroup 'mezz.jei'
         }
     }
-    maven {
-        url = 'https://maven2.bai.lol'
-        content {
-            includeGroup 'lol.bai'
-            includeGroup 'mcp.mobius.waila'
-        }
-    }
-    maven {
-        name 'tterrag maven'
-        url "https://maven.tterrag.com/"
-    }
-    maven { url "https://maven.shedaniel.me" }
-     maven { // GeckoLib
+
+    maven { // GeckoLib
         name = 'GeckoLib'
-        url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/"
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content {
+            includeGroup 'com.geckolib'
+        }
     }
 }
 
 dependencies {
-     implementation "net.neoforged:neoforge:${neo_version}"
+    // NeoForge lo pone el bloque neoForge { version = ... }
 
-     //jei
-    implementation "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
+    // jei
+    implementation "mezz.jei:jei-${mcversion}-neoforge:${jei_version}"
 
+    // allthemodium
+    implementation "curse.maven:allthemodium-${allthemodium_id}:${allthemodium_file_id}"
+    // geckolib
+    implementation "com.geckolib:geckolib-neoforge-26.1:${geckolib_version}"
+    // alltheores
+    implementation "curse.maven:ato-${alltheores_id}:${alltheores_file_id}"
 
-      // allthemodium y librerias
-   implementation "curse.maven:allthemodium-364466:${allthemodium_version}"
-   implementation  "com.geckolib:geckolib-neoforge-26.1:${geckolib_version}"
-   implementation "curse.maven:ato-405593:${ato_version_id}"
-    
-
+    // applied energistics 2
+    runtimeOnly "org.appliedenergistics:appliedenergistics2:${ae2_version}"
+    // guideme (obligatorio para AE2)
+    runtimeOnly "org.appliedenergistics:guideme:${guideme_version}"
+    // forbidden and arcanus
+    implementation "curse.maven:forbidden-arcanus-${forbidden_arcanus_id}:${forbidden_arcanus_file_id}"
+    // valhelsia core (obligatorio para Forbidden and Arcanus)
+    implementation "curse.maven:valhelsia-core-${valhelsia_core_id}:${valhelsia_core_file_id}"
+    // advanced netherite
+    runtimeOnly "curse.maven:advanced-netherite-${advancednetherite_id}:${advancednetherite_file_id}"
+    // ex deorum
+    // Fuera de datagen: en esa tarea Ex Deorum registra items de relleno de otros mods y choca con AE2
+    if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('data') }) {
+        runtimeOnly "curse.maven:ex-deorum-${exdeorum_id}:${exdeorum_file_id}"
+    }
 }
-
-
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            neo_version            : neo_version,
-            neoforgeVersionRange   : neoforgeVersionRange,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            authors                : authors,
-            issue_tracker          : issue_tracker,
-            jei_version: jei_version,
-            allthemodium_version: allthemodium_version,
-            ato_version_id: ato_version_id,
-            geckolib_version: geckolib_version,
-
-
+        minecraft_version: mcversion,
+        minecraft_version_range: minecraft_version_range,
+        neo_version: neoversion,
+        neo_version_range: neo_version_range,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id,
+        mod_license: mod_license,
+        mod_name: mod_name,
+        mod_named: mod_named,
+        mod_version: mod_version,
+        mod_authors: mod_authors,
+        mod_description: mod_description,
+        issue_tracker: issue_tracker,
+        jei_version: jei_version,
+        allthemodium_version: allthemodium_version,
+        geckolib_version: geckolib_version,
+        alltheores_version: alltheores_version,
+        ae2_version: ae2_version,
+        forbidden_arcanus_version: forbidden_arcanus_version,
+        advancednetherite_version: advancednetherite_version,
+        exdeorum_version: exdeorum_version,
     ]
+
     inputs.properties replaceProperties
 
-    filesMatching(['META-INF/neoforge.mods.toml']) {
-        expand replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
     }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            "Specification-Title"     : mod_name,
+            "Specification-Vendor"    : mod_authors,
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.version,
+            "Implementation-Vendor"   : mod_authors,
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
 
 publishing {
@@ -148,16 +187,5 @@ publishing {
         maven {
             url "file://${project.projectDir}/repo"
         }
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' 
-}
-
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
     }
 }

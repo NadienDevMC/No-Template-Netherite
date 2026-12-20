@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#advancednetherite:upgrade_to_netherite_iron",
+    "s": "#advancednetherite:chestplate/upgrade_to_netherite_iron"
+  },
+  "pattern": [
+    "a a",
+    "asa",
+    "aaa"
+  ],
+  "result": {
+    "id": "advancednetherite:netherite_iron_chestplate"
+  }
+}

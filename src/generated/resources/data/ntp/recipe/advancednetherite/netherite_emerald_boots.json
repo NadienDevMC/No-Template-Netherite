@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#advancednetherite:upgrade_to_netherite_emerald",
+    "s": "#advancednetherite:boots/upgrade_to_netherite_emerald"
+  },
+  "pattern": [
+    "asa",
+    "a a"
+  ],
+  "result": {
+    "id": "advancednetherite:netherite_emerald_boots"
+  }
+}

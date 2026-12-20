@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "exdeorum"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#c:ingots/netherite",
+    "b": "minecraft:stick",
+    "s": "exdeorum:diamond_hammer"
+  },
+  "pattern": [
+    "asa",
+    " b ",
+    " b "
+  ],
+  "result": {
+    "id": "exdeorum:netherite_hammer"
+  }
+}

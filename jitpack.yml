@@ -1,0 +1,6 @@
+# Builds the jar JitPack serves: com.github.NadienDevMC:No-Template-Netherite:<modversion>-neoforge-26.1.2
+jdk:
+  - openjdk25
+install:
+  - chmod +x gradlew
+  - ./gradlew publishToMavenLocal -x test

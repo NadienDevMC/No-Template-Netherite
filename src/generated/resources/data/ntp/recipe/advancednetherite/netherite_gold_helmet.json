@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#advancednetherite:upgrade_to_netherite_gold",
+    "s": "#advancednetherite:helmet/upgrade_to_netherite_gold"
+  },
+  "pattern": [
+    "asa",
+    "a a"
+  ],
+  "result": {
+    "id": "advancednetherite:netherite_gold_helmet"
+  }
+}

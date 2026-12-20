@@ -3,6 +3,11 @@ package nadiendev.ntp.datagen.providers;
 import net.allthemods.allthemodium.core.registry.ATMItems;
 import net.allthemods.allthemodium.core.registry.ATMTags;
 import nadiendev.ntp.NoNetheriteTemplate;
+import nadiendev.ntp.compat.forbidden.ModifierRecipe;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.HolderGetter;
@@ -292,11 +297,151 @@ public class ModRecipeProvider extends RecipeProvider {
             .define('a', ATMTags.Items.INGOTS_UNOBTAINIUM).define('n', Items.NETHERITE_INGOT)
             .unlockedBy("has_unobtainium_ingot", has(ATMTags.Items.INGOTS_UNOBTAINIUM))
             .save(uno, rk("unobtainium_boots"));
+
+        // ==========================================
+        // NETHERITE — lanza (la piden las lanzas de Advanced Netherite)
+        // ==========================================
+
+        upgrade(base, "spear", Items.NETHERITE_SPEAR, Items.DIAMOND_SPEAR, Ingredient.of(Items.NETHERITE_INGOT),
+                "netherite_spear");
+
+        // ==========================================
+        // APPLIED ENERGISTICS 2 — herramientas de fluix sin plantilla
+        // ==========================================
+
+        RecipeOutput ae2 = compat("ae2");
+        for (String piece : TOOLS) {
+            upgrade(ae2, piece, item("ae2", "fluix_" + piece), tag("ae2", "quartz_" + piece),
+                    Ingredient.of(item("ae2", "fluix_block")), "ae2/fluix_" + piece);
+        }
+
+        // ==========================================
+        // ADVANCED NETHERITE — los 4 niveles sin plantilla
+        // ==========================================
+
+        RecipeOutput an = compat("advancednetherite");
+        for (String tier : new String[]{"iron", "gold", "emerald", "diamond"}) {
+            Ingredient ingot = Ingredient.of(items.getOrThrow(tag("advancednetherite", "upgrade_to_netherite_" + tier)));
+            for (String piece : PIECES) {
+                String name = "netherite_" + tier + "_" + piece;
+                upgrade(an, piece, item("advancednetherite", name),
+                        tag("advancednetherite", piece + "/upgrade_to_netherite_" + tier),
+                        ingot, "advancednetherite/" + name);
+            }
+        }
+
+        // ==========================================
+        // EX DEORUM — martillo, malla y regadera de netherita
+        // ==========================================
+
+        RecipeOutput exd = compat("exdeorum");
+        TagKey<Item> netheriteIngots = tag("c", "ingots/netherite");
+
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, item("exdeorum", "netherite_hammer"))
+            .pattern("asa").pattern(" b ").pattern(" b ")
+            .define('a', netheriteIngots).define('b', Items.STICK).define('s', item("exdeorum", "diamond_hammer"))
+            .unlockedBy("has_netherite_ingot", has(netheriteIngots))
+            .save(exd, rk("exdeorum/netherite_hammer"));
+
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, item("exdeorum", "netherite_mesh"))
+            .pattern(" a ").pattern("asa").pattern(" a ")
+            .define('a', netheriteIngots).define('s', item("exdeorum", "diamond_mesh"))
+            .unlockedBy("has_netherite_ingot", has(netheriteIngots))
+            .save(exd, rk("exdeorum/netherite_mesh"));
+
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, item("exdeorum", "netherite_watering_can"))
+            .pattern("asa").pattern(" a ")
+            .define('a', netheriteIngots).define('s', item("exdeorum", "diamond_watering_can"))
+            .unlockedBy("has_netherite_ingot", has(netheriteIngots))
+            .save(exd, rk("exdeorum/netherite_watering_can"));
+
+        // ==========================================
+        // FORBIDDEN AND ARCANUS — martillo de herrero y modificadores
+        // ==========================================
+
+        RecipeOutput fa = compat("forbidden_arcanus");
+
+        ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, item("forbidden_arcanus", "netherite_blacksmith_gavel"))
+            .pattern("asa").pattern(" b ").pattern(" b ")
+            .define('a', Items.NETHERITE_INGOT).define('b', Items.STICK)
+            .define('s', item("forbidden_arcanus", "diamond_blacksmith_gavel"))
+            .unlockedBy("has_netherite_ingot", has(Items.NETHERITE_INGOT))
+            .save(fa, rk("forbidden_arcanus/netherite_blacksmith_gavel"));
+
+        Ingredient headArmor = Ingredient.of(items.getOrThrow(ItemTags.HEAD_ARMOR));
+        Ingredient footArmor = Ingredient.of(items.getOrThrow(ItemTags.FOOT_ARMOR));
+        Ingredient tools = Ingredient.of(items.getOrThrow(ItemTags.PICKAXES));
+        Ingredient toolsAndArmor = Ingredient.of(items.getOrThrow(tag("forbidden_arcanus", "modifier/soulbound_applicable")));
+
+        modifier(fa, "aquatic", headArmor, "sea_prism");
+        modifier(fa, "magnetized", footArmor, "ferrognetic_mixture");
+        modifier(fa, "soulbound", toolsAndArmor, "soul_binding_crystal");
+        modifier(fa, "demolishing", tools, "terrastomp_prism");
+        modifier(fa, "fiery", tools, "smelter_prism");
+        modifier(fa, "eternal", toolsAndArmor, "eternal_stella");
     }
 
     // =============================================
     // HELPERS
     // =============================================
+
+    private static final String[] TOOLS = {"sword", "pickaxe", "axe", "shovel", "hoe"};
+    private static final String[] PIECES = {"sword", "pickaxe", "axe", "shovel", "hoe", "spear", "helmet", "chestplate",
+            "leggings", "boots"};
+
+    private void upgrade(RecipeOutput out, String piece, Item result, TagKey<Item> base, Ingredient material, String id) {
+        ShapedRecipeBuilder builder = shape(piece, result, material);
+        builder.define('s', base).unlockedBy("has_base", has(base)).save(out, rk(id));
+    }
+
+    private void upgrade(RecipeOutput out, String piece, Item result, Item base, Ingredient material, String id) {
+        ShapedRecipeBuilder builder = shape(piece, result, material);
+        builder.define('s', base).unlockedBy("has_base", has(base)).save(out, rk(id));
+    }
+
+    /** Same shapes as the vanilla netherite recipes of this mod: a = upgrade material, s = item to upgrade, b = stick. */
+    private ShapedRecipeBuilder shape(String piece, Item result, Ingredient material) {
+        String[] pattern = switch (piece) {
+            case "sword", "shovel" -> new String[]{"a", "s", "b"};
+            case "spear" -> new String[]{"  a", " s ", "b  "};
+            case "pickaxe" -> new String[]{"asa", " b ", " b "};
+            case "axe" -> new String[]{"as", "ab", " b"};
+            case "hoe" -> new String[]{"as", " b", " b"};
+            case "helmet", "boots" -> new String[]{"asa", "a a"};
+            case "chestplate" -> new String[]{"a a", "asa", "aaa"};
+            case "leggings" -> new String[]{"asa", "a a", "a a"};
+            default -> throw new IllegalArgumentException(piece);
+        };
+        boolean combat = piece.equals("sword") || piece.equals("spear") || piece.equals("helmet")
+                || piece.equals("chestplate") || piece.equals("leggings") || piece.equals("boots");
+        ShapedRecipeBuilder builder = ShapedRecipeBuilder.shaped(items,
+                combat ? RecipeCategory.COMBAT : RecipeCategory.TOOLS, result);
+        for (String row : pattern) builder.pattern(row);
+        if (String.join("", pattern).indexOf('b') >= 0) builder.define('b', Items.STICK);
+        return builder.define('a', material);
+    }
+
+    private void modifier(RecipeOutput out, String name, Ingredient base, String addition) {
+        out.accept(rk("forbidden_arcanus/apply_" + name + "_modifier"),
+                new ModifierRecipe(base, Ingredient.of(item("forbidden_arcanus", addition)),
+                        Identifier.fromNamespaceAndPath("forbidden_arcanus", name)),
+                null);
+    }
+
+    /** Recipes without advancement that only load when the mod is installed. */
+    private RecipeOutput compat(String modid) {
+        return noAdvancement(output.withConditions(new ModLoadedCondition(modid)));
+    }
+
+    private static Item item(String namespace, String path) {
+        Identifier id = Identifier.fromNamespaceAndPath(namespace, path);
+        return BuiltInRegistries.ITEM.getOptional(id)
+                .orElseThrow(() -> new IllegalStateException("Missing item in datagen: " + id));
+    }
+
+    private static TagKey<Item> tag(String namespace, String path) {
+        return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(namespace, path));
+    }
 
     /** Crea un ResourceKey<Recipe<?>> con el MODID del mod como namespace. */
     private static ResourceKey<Recipe<?>> rk(String path) {

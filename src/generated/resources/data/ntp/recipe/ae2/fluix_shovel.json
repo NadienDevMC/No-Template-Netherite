@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ae2"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "ae2:fluix_block",
+    "b": "minecraft:stick",
+    "s": "#ae2:quartz_shovel"
+  },
+  "pattern": [
+    "a",
+    "s",
+    "b"
+  ],
+  "result": {
+    "id": "ae2:fluix_shovel"
+  }
+}

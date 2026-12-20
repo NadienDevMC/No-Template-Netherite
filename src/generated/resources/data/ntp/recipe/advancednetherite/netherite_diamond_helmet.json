@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "advancednetherite"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": "#advancednetherite:upgrade_to_netherite_diamond",
+    "s": "#advancednetherite:helmet/upgrade_to_netherite_diamond"
+  },
+  "pattern": [
+    "asa",
+    "a a"
+  ],
+  "result": {
+    "id": "advancednetherite:netherite_diamond_helmet"
+  }
+}
