@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "advancednetherite:upgrade_to_netherite_diamond"
+          },
+          "s": {
+            "tag": "advancednetherite:chestplates/upgrade_to_netherite_diamond"
+          }
+        },
+        "pattern": [
+          "a a",
+          "asa",
+          "aaa"
+        ],
+        "result": {
+          "item": "advancednetherite:netherite_diamond_chestplate"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

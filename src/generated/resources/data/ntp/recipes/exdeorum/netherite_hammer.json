@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "exdeorum"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "forge:ingots/netherite"
+          },
+          "b": {
+            "item": "minecraft:stick"
+          },
+          "s": {
+            "item": "exdeorum:diamond_hammer"
+          }
+        },
+        "pattern": [
+          "asa",
+          " b ",
+          " b "
+        ],
+        "result": {
+          "item": "exdeorum:netherite_hammer"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

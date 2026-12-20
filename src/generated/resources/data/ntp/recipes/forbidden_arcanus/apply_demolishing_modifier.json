@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "forbidden_arcanus"
+        }
+      ],
+      "recipe": {
+        "type": "ntp:apply_modifier",
+        "addition": {
+          "item": "forbidden_arcanus:terrastomp_prism"
+        },
+        "base": [
+          {
+            "tag": "minecraft:pickaxes"
+          },
+          {
+            "tag": "minecraft:axes"
+          },
+          {
+            "tag": "minecraft:shovels"
+          },
+          {
+            "tag": "minecraft:hoes"
+          }
+        ],
+        "modifier": "forbidden_arcanus:demolishing"
+      }
+    }
+  ]
+}

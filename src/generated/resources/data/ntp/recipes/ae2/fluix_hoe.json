@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "ae2"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "item": "ae2:fluix_block"
+          },
+          "b": {
+            "item": "minecraft:stick"
+          },
+          "s": {
+            "tag": "ae2:quartz_hoe"
+          }
+        },
+        "pattern": [
+          "as",
+          " b",
+          " b"
+        ],
+        "result": {
+          "item": "ae2:fluix_hoe"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

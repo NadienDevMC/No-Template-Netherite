@@ -15,7 +15,11 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import net.minecraft.util.Tuple;
 
+import nadiendev.ntp.compat.exdeorum.DatagenItems;
+import nadiendev.ntp.compat.forbidden.ForbiddenCompat;
+import net.minecraftforge.data.loading.DatagenModLoader;
 import nadiendev.ntp.datagen.DataGenerators;
+import net.minecraftforge.fml.ModList;
 
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.List;
@@ -35,6 +39,11 @@ public class NoNetheriteTemplate {
         MinecraftForge.EVENT_BUS.register(this);
 
         modEventBus.addListener(DataGenerators::gatherData);
+
+        if (ModList.get().isLoaded("forbidden_arcanus"))
+            ForbiddenCompat.register(modEventBus);
+        if (DatagenModLoader.isRunningDataGen() && !ModList.get().isLoaded("exdeorum"))
+            DatagenItems.register(modEventBus);
 
         LOGGER.info("No Netherite Template initialized successfully");
     }

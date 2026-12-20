@@ -29,3 +29,58 @@ Con Este Mod Puedes tener recetas Faltentes O Eliminadas De Minecraft
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+[[dependencies.${mod_id}]]
+    modId="jei"
+    mandatory=false
+    versionRange="[${jei_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="allthemodium"
+    mandatory=false
+    versionRange="[${allthemodium_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="geckolib"
+    mandatory=false
+    versionRange="[${geckolib_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="alltheores"
+    mandatory=false
+    versionRange="[${alltheores_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="ae2"
+    mandatory=false
+    versionRange="[${ae2_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="forbidden_arcanus"
+    mandatory=false
+    versionRange="[${forbidden_arcanus_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="advancednetherite"
+    mandatory=false
+    versionRange="[${advancednetherite_version},)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="exdeorum"
+    mandatory=false
+    versionRange="[${exdeorum_version},)"
+    ordering="AFTER"
+    side="BOTH"

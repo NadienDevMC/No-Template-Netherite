@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "advancednetherite:upgrade_to_netherite_iron"
+          },
+          "b": {
+            "item": "minecraft:stick"
+          },
+          "s": {
+            "tag": "advancednetherite:swords/upgrade_to_netherite_iron"
+          }
+        },
+        "pattern": [
+          "a",
+          "s",
+          "b"
+        ],
+        "result": {
+          "item": "advancednetherite:netherite_iron_sword"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

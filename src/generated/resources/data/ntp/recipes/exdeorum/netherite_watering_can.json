@@ -1,0 +1,33 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "exdeorum"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "forge:ingots/netherite"
+          },
+          "s": {
+            "item": "exdeorum:diamond_watering_can"
+          }
+        },
+        "pattern": [
+          "asa",
+          " a "
+        ],
+        "result": {
+          "item": "exdeorum:netherite_watering_can"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

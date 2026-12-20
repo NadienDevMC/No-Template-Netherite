@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "advancednetherite:upgrade_to_netherite_gold"
+          },
+          "s": {
+            "tag": "advancednetherite:leggings/upgrade_to_netherite_gold"
+          }
+        },
+        "pattern": [
+          "asa",
+          "a a",
+          "a a"
+        ],
+        "result": {
+          "item": "advancednetherite:netherite_gold_leggings"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

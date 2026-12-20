@@ -1,158 +1,183 @@
 plugins {
-    id 'java-library'
-    id 'maven-publish'
-    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
+    id 'eclipse'
     id 'idea'
+    id 'maven-publish'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.143'
 }
 
-version = "${minecraft_version}-${mod_version}-${tag_lanzador}"
+version = mcversion + "-" + mod_version + "-" + tag_lanzador
 group = mod_group_id
 
 base {
     archivesName = mod_name
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
 
-println "Java: ${System.getProperty 'java.version'}, JVM: ${System.getProperty 'java.vm.version'} (${System.getProperty 'java.vendor'}), Arch: ${System.getProperty 'os.arch'}"
+legacyForge {
+    // Version de Forge a usar.
+    version = "${mcversion}-${forge_version}"
 
-minecraft {
-    mappings channel: 'parchment', version: "${parchment_mappings_version}-${minecraft_version}"
-
-    copyIdeResources = true
+    accessTransformers {
+        file('src/main/resources/META-INF/accesstransformer.cfg')
+    }
 
     runs {
         client {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            property 'forge.enabledGameTestNamespaces', mod_id
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
+            client()
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            def world = findProperty('vm_world') ?: 'world'
+            if (world && file("run/saves/${world}").isDirectory()) {
+                programArguments.addAll '--quickPlaySingleplayer', world.toString()
             }
         }
 
         server {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
+            server()
+            programArgument '--nogui'
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+        }
+
+        gameTestServer {
+            type = "gameTestServer"
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
 
         data {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            args '--mod', mod_id, '--all',
-                 '--output', file('src/generated/resources/').absolutePath,
-                 '--existing', file('src/main/resources/').absolutePath
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
+            data()
+            programArguments.addAll '--mod', mod_id,
+                                    '--all',
+                                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
         }
     }
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
-configurations {
-    localRuntime
-    runtimeClasspath.extendsFrom localRuntime
-}
-
 repositories {
-    mavenCentral()
-    maven {
-        name = "Curios Maven"
-        url = "https://maven.theillusivec4.top/"
-    }
-    maven {
-        name = "Curse Maven"
-        url = "https://cursemaven.com"
+    mavenCentral() // GuideME
+
+    maven { // Allthemodium, GeckoLib, AllTheOres, Forbidden Arcanus, Valhelsia Core, Advanced Netherite, Ex Deorum
+        name = 'Curse Maven'
+        url = 'https://cursemaven.com'
         content {
-            includeGroup "curse.maven"
+            includeGroup 'curse.maven'
         }
     }
-    maven {
-        url = "https://maven.blamejared.com"
-    }
-    maven {
-        name = "TerraformersMC"
-        url = "https://maven.terraformersmc.com/"
-    }
-    maven {
-        url = 'https://api.modrinth.com/maven'
+
+    maven { // JEI
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
         content {
-            includeGroup 'maven.modrinth'
+            includeGroup 'mezz.jei'
         }
     }
-    maven {
-        url = 'https://maven2.bai.lol'
+
+    maven { // Applied Energistics 2
+        name = 'ModMaven'
+        url = 'https://modmaven.dev'
         content {
-            includeGroup 'lol.bai'
-            includeGroup 'mcp.mobius.waila'
+            includeGroup 'appeng'
         }
     }
-    maven {
-        name 'tterrag maven'
-        url "https://maven.tterrag.com/"
-    }
-    maven { url "https://maven.shedaniel.me" }
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    // Forge lo pone el bloque legacyForge { version = ... }
 
-    // JEI
-    // compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
-    // runtimeOnly "mezz.jei:jei-${minecraft_version}-forge:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-forge-api:${jei_version}"
+    // jei
+    modCompileOnly "mezz.jei:jei-${mcversion}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${mcversion}-forge-api:${jei_version}"
+    modRuntimeOnly "mezz.jei:jei-${mcversion}-forge:${jei_version}"
 
-   // allthemodium y librerias
-   compileOnly  fg.deobf("curse.maven:allthemodium-364466:${allthemodium_version}")
-   localRuntime fg.deobf("curse.maven:allthemodium-364466:${allthemodium_version}")
-   compileOnly  fg.deobf("curse.maven:geckolib-388172:${geckolib_version}")
-   localRuntime fg.deobf("curse.maven:geckolib-388172:${geckolib_version}")
-   compileOnly  fg.deobf("curse.maven:ato-405593:${ato_version}")
-   localRuntime fg.deobf("curse.maven:ato-405593:${ato_version}")
+    // allthemodium
+    modImplementation "curse.maven:allthemodium-${allthemodium_id}:${allthemodium_file_id}"
+    // geckolib
+    modImplementation "curse.maven:geckolib-${geckolib_id}:${geckolib_file_id}"
+    // alltheores
+    modImplementation "curse.maven:ato-${alltheores_id}:${alltheores_file_id}"
+
+    // applied energistics 2
+    modRuntimeOnly "appeng:appliedenergistics2-forge:${ae2_version}"
+    // guideme (obligatorio para AE2)
+    modRuntimeOnly "org.appliedenergistics:guideme:${guideme_version}"
+    // forbidden and arcanus
+    modImplementation "curse.maven:forbidden-arcanus-${forbidden_arcanus_id}:${forbidden_arcanus_file_id}"
+    // valhelsia core (obligatorio para Forbidden and Arcanus)
+    modImplementation "curse.maven:valhelsia-core-${valhelsia_core_id}:${valhelsia_core_file_id}"
+    // advanced netherite
+    modRuntimeOnly "curse.maven:advanced-netherite-${advancednetherite_id}:${advancednetherite_file_id}"
+    // ex deorum
+    // Fuera de datagen: en esa tarea Ex Deorum registra items de relleno de otros mods y pide su libreria de desarrollo
+    if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('data') }) {
+        modRuntimeOnly "curse.maven:ex-deorum-${exdeorum_id}:${exdeorum_file_id}"
+    }
 }
-
 tasks.withType(ProcessResources).configureEach {
     var replaceProperties = [
-            minecraft_version      : minecraft_version,
-            minecraft_version_range: minecraft_version_range,
-            forge_version          : forge_version,
-            loader_version_range   : loader_version_range,
-            mod_id                 : mod_id,
-            mod_name               : mod_name,
-            mod_license            : mod_license,
-            mod_version            : mod_version,
-            authors                : authors,
-            issue_tracker          : issue_tracker,
-            allthemodium_version: allthemodium_version,
-            geckolib_version : geckolib_version,
-            ato_version : ato_version,
-            jei_version : jei_version,
+        minecraft_version: mcversion,
+        minecraft_version_range: minecraft_version_range,
+        forge_version: forge_version,
+        loader_version_range: loader_version_range,
+        mod_id: mod_id,
+        mod_license: mod_license,
+        mod_name: mod_name,
+        mod_named: mod_named,
+        mod_version: mod_version,
+        mod_authors: mod_authors,
+        authors: mod_authors,
+        mod_description: mod_description,
+        issue_tracker: issue_tracker,
+        jei_version: jei_version,
+        allthemodium_version: allthemodium_version,
+        geckolib_version: geckolib_version,
+        alltheores_version: alltheores_version,
+        ato_version: alltheores_version, // lo usa src/test/resources/META-INF/mods.toml
+        ae2_version: ae2_version,
+        forbidden_arcanus_version: forbidden_arcanus_version,
+        advancednetherite_version: advancednetherite_version,
+        exdeorum_version: exdeorum_version,
     ]
 
     inputs.properties replaceProperties
 
-    filesMatching('META-INF/mods.toml') {
-        expand replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
     }
+}
+
+tasks.named('jar', Jar).configure {
+    manifest {
+        attributes([
+            "Specification-Title"     : mod_name,
+            "Specification-Vendor"    : mod_authors,
+            "Specification-Version"   : "1",
+            "Implementation-Title"    : project.name,
+            "Implementation-Version"  : project.version,
+            "Implementation-Vendor"   : mod_authors,
+            "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+        ])
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
 }
 
 publishing {
@@ -165,16 +190,5 @@ publishing {
         maven {
             url "file://${project.projectDir}/repo"
         }
-    }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8'
-}
-
-idea {
-    module {
-        downloadSources = true
-        downloadJavadoc = true
     }
 }

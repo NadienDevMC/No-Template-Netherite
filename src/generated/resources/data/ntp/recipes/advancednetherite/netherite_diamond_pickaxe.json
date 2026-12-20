@@ -1,0 +1,37 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "advancednetherite:upgrade_to_netherite_diamond"
+          },
+          "b": {
+            "item": "minecraft:stick"
+          },
+          "s": {
+            "tag": "advancednetherite:pickaxes/upgrade_to_netherite_diamond"
+          }
+        },
+        "pattern": [
+          "asa",
+          " b ",
+          " b "
+        ],
+        "result": {
+          "item": "advancednetherite:netherite_diamond_pickaxe"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

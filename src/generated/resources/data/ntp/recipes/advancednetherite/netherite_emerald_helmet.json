@@ -1,0 +1,33 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "advancednetherite:upgrade_to_netherite_emerald"
+          },
+          "s": {
+            "tag": "advancednetherite:helmets/upgrade_to_netherite_emerald"
+          }
+        },
+        "pattern": [
+          "asa",
+          "a a"
+        ],
+        "result": {
+          "item": "advancednetherite:netherite_emerald_helmet"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

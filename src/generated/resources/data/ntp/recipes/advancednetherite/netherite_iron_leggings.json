@@ -1,0 +1,34 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "advancednetherite"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "a": {
+            "tag": "advancednetherite:upgrade_to_netherite_iron"
+          },
+          "s": {
+            "tag": "advancednetherite:leggings/upgrade_to_netherite_iron"
+          }
+        },
+        "pattern": [
+          "asa",
+          "a a",
+          "a a"
+        ],
+        "result": {
+          "item": "advancednetherite:netherite_iron_leggings"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}
